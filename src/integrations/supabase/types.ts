@@ -25,6 +25,7 @@ export type Database = {
           phonetic: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           cefr_level?: Database["public"]["Enums"]["cefr_level"] | null
           created_at?: string
@@ -49,7 +50,7 @@ export type Database = {
       }
       lesson_sections: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           lesson_id: string
@@ -58,8 +59,9 @@ export type Database = {
           title_ar: string | null
           title_en: string | null
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           lesson_id: string
@@ -69,7 +71,7 @@ export type Database = {
           title_en?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           lesson_id?: string
@@ -94,6 +96,7 @@ export type Database = {
           order_index: number
           vocabulary_id: string
         }
+        ComputedFields: never
         Insert: {
           lesson_id: string
           order_index?: number
@@ -145,6 +148,7 @@ export type Database = {
           title_en: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_tips_ar?: string | null
           archived_at?: string | null
@@ -210,6 +214,7 @@ export type Database = {
           name_en: string
           order_index: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -240,6 +245,7 @@ export type Database = {
           order_index: number
           prompt_ar: string
         }
+        ComputedFields: never
         Insert: {
           audio_text: string
           comprehension_question_ar?: string | null
@@ -288,6 +294,7 @@ export type Database = {
           title_en: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bg_gradient?: string | null
           created_at?: string
@@ -349,6 +356,7 @@ export type Database = {
           total_points: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cefr_level?: Database["public"]["Enums"]["cefr_level"] | null
           completed_lessons?: string[]
@@ -398,19 +406,20 @@ export type Database = {
           explanation_ar: string | null
           id: string
           lesson_id: string
-          options: Json
+          options: NonNullable<Json>
           order_index: number
           question_ar: string
           question_en: string
           quiz_id: string | null
         }
+        ComputedFields: never
         Insert: {
           correct_index: number
           created_at?: string
           explanation_ar?: string | null
           id?: string
           lesson_id: string
-          options: Json
+          options: NonNullable<Json>
           order_index?: number
           question_ar: string
           question_en?: string
@@ -422,7 +431,7 @@ export type Database = {
           explanation_ar?: string | null
           id?: string
           lesson_id?: string
-          options?: Json
+          options?: NonNullable<Json>
           order_index?: number
           question_ar?: string
           question_en?: string
@@ -454,6 +463,7 @@ export type Database = {
           total: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -489,6 +499,7 @@ export type Database = {
           pass_score_percent: number
           title_ar: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -523,6 +534,7 @@ export type Database = {
           lesson_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_path: string
           created_at?: string
@@ -557,6 +569,7 @@ export type Database = {
           prompt_ar: string
           target_text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -597,6 +610,7 @@ export type Database = {
           transcript: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_percentage?: number | null
           audio_path?: string | null
@@ -643,6 +657,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -663,6 +678,7 @@ export type Database = {
           user_id: string
           word_id: string
         }
+        ComputedFields: never
         Insert: {
           saved_at?: string
           user_id: string
@@ -696,6 +712,7 @@ export type Database = {
           phonetic: string | null
           word_en: string
         }
+        ComputedFields: never
         Insert: {
           audio_url?: string | null
           category?: string | null
