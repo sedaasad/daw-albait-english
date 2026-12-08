@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AppShell } from "@/components/layout/AppShell";
 import { RequireAuth, RequireAdmin, RedirectIfAuthed } from "@/components/RouteGuards";
-import { PlacementGate } from "@/components/PlacementGate";
 import { DictionaryProvider } from "@/components/dictionary/DictionaryProvider";
 import Vocabulary from "./pages/Vocabulary.tsx";
 
@@ -39,8 +38,7 @@ const App = () => (
         <AuthProvider>
           <AppShell>
             <DictionaryProvider>
-              <PlacementGate>
-                <Routes>
+              <Routes>
                   <Route path="/" element={<Index />} />
                 <Route path="/auth" element={<RedirectIfAuthed><Auth /></RedirectIfAuthed>} />
                 <Route path="/auth/forgot-password" element={<ForgotPassword />} />
@@ -71,7 +69,6 @@ const App = () => (
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
-              </PlacementGate>
             </DictionaryProvider>
           </AppShell>
         </AuthProvider>

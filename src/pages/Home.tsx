@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Flame, Trophy, Sparkles, BookOpen, ChevronLeft, Lock } from "lucide-react";
+import { Flame, Trophy, Sparkles, BookOpen, ChevronLeft, Lock, ClipboardCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MODULES, QUICK_VOCAB, TOTAL_LESSONS } from "@/data/curriculum";
 import { FlipCard } from "@/components/lesson/FlipCard";
@@ -58,6 +58,25 @@ export default function Home() {
           </div>
           <Progress value={progressPct} className="h-3" />
         </Card>
+
+        {!profile?.placement_completed && (
+          <Card className="p-5 shadow-card animate-fade-in">
+            <div className="flex items-start gap-3">
+              <div className="size-10 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <ClipboardCheck className="size-5" />
+              </div>
+              <div className="flex-1">
+                <h2 className="font-display text-lg">اختبار تحديد المستوى</h2>
+                <p className="text-xs text-muted-foreground mt-1 mb-4">
+                  اختياري تماماً — يمكنك بدء الدروس مباشرة أو إجراء الاختبار لمعرفة مستواك التقريبي.
+                </p>
+                <Button variant="outline" className="w-full h-11" onClick={() => navigate("/placement-test")}>
+                  إجراء الاختبار عند الرغبة
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
 
         {nextLesson && (
           <Card className="p-5 shadow-card animate-fade-in">

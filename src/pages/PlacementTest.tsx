@@ -175,7 +175,7 @@ export default function PlacementTest() {
             </Badge>
           </CardTitle>
           <p className="text-sm text-muted-foreground" dir="rtl">
-            اختبار تحديد المستوى — أجب عن جميع الأسئلة ({total}) للحصول على مستواك.
+            اختبار اختياري لتحديد المستوى — أجب عن جميع الأسئلة ({total}) للحصول على مستواك التقريبي.
           </p>
           <Progress value={progress} className="mt-2" />
         </CardHeader>
@@ -213,6 +213,10 @@ export default function PlacementTest() {
               </Label>
             ))}
           </RadioGroup>
+
+          <Button variant="ghost" className="w-full" onClick={() => navigate("/home")}>
+            العودة إلى الرئيسية
+          </Button>
 
           <div className="flex gap-2 pt-2">
             <Button variant="outline" onClick={prev} disabled={currentIdx === 0} className="flex-1">
